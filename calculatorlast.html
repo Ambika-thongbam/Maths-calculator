@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Tools Pro</title>
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  text-align: center;
+  color: #333;
+  background: linear-gradient(135deg,#fdfbfb,#e0c3fc,#c2e9fb);
+}
+
+/* Header */
+header {
+  padding: 15px;
+  background: #ffffffcc;
+}
+
+nav a {
+  margin: 5px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #eef2ff;
+  cursor: pointer;
+}
+
+nav a:hover {
+  background: #dcd6f7;
+}
+
+/* Sections */
+section,#home {
+  display:none;
+  margin:20px auto;
+  padding:20px;
+  width:90%;
+  max-width:420px;
+  border-radius:20px;
+  background:#ffffffcc;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+#home {display:block;}
+
+input {
+  padding:10px;
+  margin:10px;
+  width:80%;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+button {
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#cdb4db;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover {
+  background:#b5ead7;
+  color:#333;
+}
+
+/* Result Box */
+.result {
+  margin-top:15px;
+  padding:10px;
+  border-radius:12px;
+  background:#f8f9fa;
+}
+
+/* Home Hero */
+.hero {
+  padding:20px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#cdb4db,#a0c4ff);
+  color:white;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.grid div {
+  padding:10px;
+  border-radius:12px;
+  background:#f1f3ff;
+}
+
+/* Review */
+textarea {
+  width:80%;
+  padding:10px;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🌸 Math Tools Pro</h2>
+<nav>
+<a onclick="showHome()">Home</a>
+<a onclick="show('fib')">Fibonacci</a>
+<a onclick="show('fact')">Factorial</a>
+<a onclick="show('prime')">Prime</a>
+<a onclick="show('evenodd')">Even/Odd</a>
+<a onclick="show('sum')">Sum</a>
+<a onclick="show('pal')">Palindrome</a>
+<a onclick="show('arm')">Armstrong</a>
+<a onclick="show('table')">Table</a>
+<a onclick="show('review')">Review</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<div id="home">
+
+<div class="hero">
+<h1>Math Tools Pro</h1>
+<p>Smart • Simple • Beautiful</p>
+</div>
+
+<br>
+
+<div style="background:#fff;padding:15px;border-radius:15px;">
+<h3>👩‍🎓 Student Info</h3>
+<p><b>Name:</b> Ambika Thongbam</p>
+<p><b>Roll:</b> BC2327</p>
+<p><b>College:</b> NIELIT Akampat</p>
+</div>
+
+<br>
+
+<div class="grid">
+<div>🔢 Fibonacci</div>
+<div>📊 Factorial</div>
+<div>🔍 Prime</div>
+<div>⚖️ Even/Odd</div>
+<div>➕ Sum</div>
+<div>🔁 Palindrome</div>
+<div>🌟 Armstrong</div>
+<div>📈 Table</div>
+</div>
+
+</div>
+
+<!-- TOOLS -->
+<section id="fib">
+<h2>Fibonacci</h2>
+<input id="fibInput">
+<button onclick="fibonacci()">Generate</button>
+<div class="result" id="fibResult"></div>
+</section>
+
+<section id="fact">
+<h2>Factorial</h2>
+<input id="factInput">
+<button onclick="factorial()">Calculate</button>
+<div class="result" id="factResult"></div>
+</section>
+
+<section id="prime">
+<h2>Prime</h2>
+<input id="primeInput">
+<button onclick="primeCheck()">Check</button>
+<div class="result" id="primeResult"></div>
+</section>
+
+<section id="evenodd">
+<h2>Even/Odd</h2>
+<input id="evenInput">
+<button onclick="evenOdd()">Check</button>
+<div class="result" id="evenResult"></div>
+</section>
+
+<section id="sum">
+<h2>Sum</h2>
+<input id="sumInput">
+<button onclick="sum()">Calculate</button>
+<div class="result" id="sumResult"></div>
+</section>
+
+<section id="pal">
+<h2>Palindrome</h2>
+<input id="palInput">
+<button onclick="palindrome()">Check</button>
+<div class="result" id="palResult"></div>
+</section>
+
+<section id="arm">
+<h2>Armstrong</h2>
+<input id="armInput">
+<button onclick="armstrong()">Check</button>
+<div class="result" id="armResult"></div>
+</section>
+
+<section id="table">
+<h2>Table</h2>
+<input id="tableInput">
+<button onclick="table()">Generate</button>
+<div class="result" id="tableResult"></div>
+</section>
+
+<!-- REVIEW -->
+<section id="review">
+<h2>⭐ Give Your Review</h2>
+<textarea id="reviewText" placeholder="Write your feedback..."></textarea><br>
+<button onclick="submitReview()">Submit</button>
+<div class="result" id="reviewResult"></div>
+</section>
+
+<script>
+function show(id){
+  document.getElementById("home").style.display="none";
+  document.querySelectorAll("section").forEach(x=>x.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+
+function showHome(){
+  document.getElementById("home").style.display="block";
+  document.querySelectorAll("section").forEach(x=>x.style.display="none");
+}
+
+/* BEAUTIFUL RESULTS */
+
+function fibonacci(){
+let n=fibInput.value,a=0,b=1,res=[];
+for(let i=0;i<n;i++){res.push(a);[a,b]=[b,a+b];}
+fibResult.innerHTML=`✨ <b>Fibonacci Series Generated!</b><br>${res.join(", ")}`;
+}
+
+function factorial(){
+let n=factInput.value,f=1;
+for(let i=1;i<=n;i++)f*=i;
+factResult.innerHTML=`🎯 Factorial of ${n} is <b>${f}</b>`;
+}
+
+function primeCheck(){
+let n=primeInput.value,flag=n>1;
+for(let i=2;i<n;i++)if(n%i==0)flag=false;
+primeResult.innerHTML=flag?`✅ ${n} is Prime`:`❌ ${n} is Not Prime`;
+}
+
+function evenOdd(){
+let n=evenInput.value;
+evenResult.innerHTML=(n%2==0)?`🔵 ${n} is Even`:`🟣 ${n} is Odd`;
+}
+
+function sum(){
+let n=sumInput.value,s=0;
+for(let i=1;i<=n;i++)s+=i;
+sumResult.innerHTML=`➕ Sum = <b>${s}</b>`;
+}
+
+function palindrome(){
+let s=palInput.value;
+palResult.innerHTML=(s==s.split("").reverse().join(""))?
+`🔁 "${s}" is Palindrome`:`❌ Not Palindrome`;
+}
+
+function armstrong(){
+let n=armInput.value,sum=0,temp=n;
+while(temp>0){let d=temp%10;sum+=d*d*d;temp=Math.floor(temp/10);}
+armResult.innerHTML=(sum==n)?`🌟 Armstrong Number`:`❌ Not Armstrong`;
+}
+
+function table(){
+let n=tableInput.value,res="";
+for(let i=1;i<=10;i++){res+=`${n} x ${i} = ${n*i}<br>`;}
+tableResult.innerHTML=res;
+}
+
+/* REVIEW */
+function submitReview(){
+let text=reviewText.value;
+reviewResult.innerHTML=`💬 Thank you for your feedback!<br>"${text}"`;
+}
+</script>
+
+</body>
+</html>
